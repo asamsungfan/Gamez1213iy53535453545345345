@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="GameDeck" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#080a0f" />
+<title>GameDeck</title>
+
+<link rel="manifest" id="manifest-placeholder" />
+<script>
+  const manifest = {
+    name: "GameDeck",
+    short_name: "GameDeck",
+    start_url: ".",
+    display: "fullscreen",
+    orientation: "landscape",
+    background_color: "#080a0f",
+    theme_color: "#080a0f"
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+  document.getElementById('manifest-placeholder').setAttribute('href', URL.createObjectURL(blob));
+</script>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100vw;
+    height: 100dvh;
+    background: radial-gradient(circle at top, #182032 0%, #080a0f 100%);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: max(28px, env(safe-area-inset-top)) max(44px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(44px, env(safe-area-inset-left));
+  }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header h2 { letter-spacing: 2.5px; font-size: 22px; font-weight: 800; opacity: 0.85; }
+  .status { font-size: 14px; padding: 7px 16px; border-radius: 20px; background: rgba(255,255,255,0.1); transition: 0.2s; }
+  .status.connected { background: rgba(46, 204, 113, 0.22); color: #2ecc71; }
+  
+  .deck { display: flex; justify-content: center; gap: 36px; align-items: center; flex-wrap: nowrap; }
+  .card {
+    width: 260px; height: 340px; border-radius: 26px; position: relative;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    border: 3px solid rgba(255,255,255,0.08); display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 24px; cursor: pointer; text-decoration: none; color: #fff;
+  }
+  .card.active {
+    transform: scale(1.12); border-color: #38bdf8;
+    box-shadow: 0 22px 45px rgba(56, 189, 248, 0.35); z-index: 2;
+  }
+  .badge {
+    position: absolute; top: 20px; left: 20px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; padding: 5px 10px; border-radius: 8px; background: rgba(0,0,0,0.45);
+  }
+  .logo-wrap {
+    margin: auto; padding-top: 24px; display: flex; align-items: center;
+    justify-content: center; filter: drop-shadow(0 12px 20px rgba(0,0,0,0.45));
+  }
+  .card-title { font-size: 26px; font-weight: 800; }
+  
+  footer { display: flex; justify-content: space-between; align-items: center; font-size: 15px; opacity: 0.85; }
+  .selected-name { font-size: 30px; font-weight: 800; color: #38bdf8; }
+  .controls-hint { display: flex; gap: 18px; font-weight: 600; opacity: 0.75; }
+  .key-pill { background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 6px; margin-right: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>GAMEDECK</h2>
+  <div id="padStatus" class="status">Press any controller button</div>
+</header>
+
+<div class="deck" id="deck">
+  <!-- Card 1: Roblox -->
+  <a class="card active" href="shortcuts://run-shortcut?name=Roblox" data-title="Roblox" style="background: linear-gradient(145deg, #27272a 0%, #09090b 100%);">
+    <div class="badge">ONLINE PLATFORM</div>
+    <div class="logo-wrap">
+      <svg width="110" height="110" viewBox="0 0 100 100">
+        <g transform="rotate(14 50 50)">
+          <rect x="14" y="14" width="72" height="72" rx="10" fill="#ffffff"/>
+          <rect x="41" y="41" width="18" height="18" rx="2" fill="#18181b"/>
+        </g>
+      </svg>
+    </div>
+    <div class="card-title">Roblox</div>
+  </a>
+
+  <!-- Card 2: Minecraft -->
+  <a class="card" href="shortcuts://run-shortcut?name=Minecraft" data-title="Minecraft" style="background: linear-gradient(145deg, #15803d 0%, #052e16 100%);">
+    <div class="badge">OFFLINE READY</div>
+    <div class="logo-wrap">
+      <svg width="110" height="110" viewBox="0 0 100 100">
+        <rect x="18" y="18" width="64" height="64" rx="12" fill="#4ade80"/>
+        <rect x="30" y="34" width="12" height="12" fill="#052e16"/>
+        <rect x="58" y="34" width="12" height="12" fill="#052e16"/>
+        <rect x="42" y="46" width="16" height="22" fill="#052e16"/>
+        <rect x="34" y="54" width="8" height="18" fill="#052e16"/>
+        <rect x="58" y="54" width="8" height="18" fill="#052e16"/>
+      </svg>
+    </div>
+    <div class="card-title">Minecraft</div>
+  </a>
+
+  <!-- Card 3: Fortnite -->
+  <a class="card" href="shortcuts://run-shortcut?name=Fortnite" data-title="Fortnite" style="background: linear-gradient(145deg, #2563eb 0%, #1e1b4b 100%);">
+    <div class="badge">BATTLE ROYALE</div>
+    <div class="logo-wrap">
+      <svg width="110" height="110" viewBox="0 0 100 100">
+        <path d="M32 16 H70 L67 32 H48 V44 H64 L62 59 H48 V84 H32 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="card-title">Fortnite</div>
+  </a>
+</div>
+
+<footer>
+  <div>
+    <div style="font-size: 12px; letter-spacing: 1.5px; opacity: 0.6;">SELECTED</div>
+    <div id="selectedName" class="selected-name">Roblox</div>
+  </div>
+  <div class="controls-hint">
+    <span><span class="key-pill">◀ ▶</span> Navigate</span>
+    <span><span class="key-pill">A / ✕</span> Launch</span>
+  </div>
+</footer>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const statusEl = document.getElementById('padStatus');
+  const selectedNameEl = document.getElementById('selectedName');
+  let activeIndex = 0;
+  let lastMoveTime = 0;
+  let launchLocked = false;
+  const MOVE_DELAY = 200;
+
+  function updateSelection(newIndex) {
+    if (newIndex < 0) newIndex = cards.length - 1;
+    if (newIndex >= cards.length) newIndex = 0;
+    cards[activeIndex].classList.remove('active');
+    activeIndex = newIndex;
+    cards[activeIndex].classList.add('active');
+    selectedNameEl.textContent = cards[activeIndex].dataset.title;
+  }
+
+  function launchActiveCard() {
+    if (launchLocked) return;
+    launchLocked = true;
+    const targetCard = cards[activeIndex];
+    targetCard.style.transform = 'scale(1.04)';
+    setTimeout(() => {
+      window.location.href = targetCard.href;
+      launchLocked = false;
+    }, 120);
+  }
+
+  cards.forEach((card, index) => {
+    card.addEventListener('mouseenter', () => updateSelection(index));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') updateSelection(activeIndex + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') updateSelection(activeIndex - 1);
+    else if (e.key === 'Enter' || e.key === ' ') launchActiveCard();
+  });
+
+  window.addEventListener('gamepadconnected', (e) => {
+    statusEl.textContent = `Connected: ${e.gamepad.id.split('(')[0].trim()}`;
+    statusEl.classList.add('connected');
+  });
+
+  window.addEventListener('gamepaddisconnected', () => {
+    statusEl.textContent = 'Controller disconnected';
+    statusEl.classList.remove('connected');
+  });
+
+  function pollGamepad() {
+    const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
+    const pad = gamepads[0] || gamepads[1] || gamepads[2] || gamepads[3];
+
+    if (pad) {
+      if (!statusEl.classList.contains('connected')) {
+        statusEl.textContent = 'Controller Active';
+        statusEl.classList.add('connected');
+      }
+      const now = Date.now();
+      const leftStickX = pad.axes[0] || 0;
+      const dpadLeft = pad.buttons[14]?.pressed;
+      const dpadRight = pad.buttons[15]?.pressed;
+      const bumperLeft = pad.buttons[4]?.pressed;
+      const bumperRight = pad.buttons[5]?.pressed;
+      const btnA = pad.buttons[0]?.pressed;
+
+      if (now - lastMoveTime > MOVE_DELAY) {
+        if (dpadRight || bumperRight || leftStickX > 0.55) {
+          updateSelection(activeIndex + 1);
+          lastMoveTime = now;
+        } else if (dpadLeft || bumperLeft || leftStickX < -0.55) {
+          updateSelection(activeIndex - 1);
+          lastMoveTime = now;
+        }
+      }
+      if (btnA) launchActiveCard();
+    }
+    requestAnimationFrame(pollGamepad);
+  }
+  requestAnimationFrame(pollGamepad);
+</script>
+</body>
+</html>
